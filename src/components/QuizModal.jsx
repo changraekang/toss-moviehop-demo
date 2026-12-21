@@ -8,7 +8,7 @@ const modalRoot =
     ? document.getElementById("modal-root") ?? document.body
     : null;
 
-const PENALTY_MS = 3 * 60 * 1000; // 오답 시 3분 잠금 (클라이언트 처리)
+const PENALTY_MS = 60 * 1000; // 오답 시 1분 잠금 (클라이언트 처리)
 const lockKey = (movieId) => `moviehop_quizlock_${movieId}`;
 
 function readLock(movieId) {
@@ -21,7 +21,7 @@ function readLock(movieId) {
 }
 
 // 영화 문제. 보기를 고르면 바로 O/X 채점 후 자동으로 닫힌다.
-// 정답은 노출하지 않고, 틀리면 3분 동안 다시 풀 수 없다(클라이언트).
+// 정답은 노출하지 않고, 틀리면 1분 동안 다시 풀 수 없다(클라이언트).
 function QuizModal({ movieId, movieTitle, token, onClose, onSolved }) {
   const [quiz, setQuiz] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -103,7 +103,7 @@ function QuizModal({ movieId, movieTitle, token, onClose, onSolved }) {
         } catch {
           /* noop */
         }
-        setTimeout(() => onClose(), 1100); // 오답 → 바로 닫힘 (3분 잠금 저장)
+        setTimeout(() => onClose(), 1100); // 오답 → 바로 닫힘 (1분 잠금 저장)
       }
     } catch (err) {
       setError(err.message ?? "채점에 실패했습니다.");
